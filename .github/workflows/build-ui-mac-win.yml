@@ -51,8 +51,8 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: my-build-artifacts
+          name: build-artifacts-${{ matrix.target.rustTarget }}
           path: |
-            target/x86_64-pc-windows-gnu/release/egui-ui.exe
-            target/x86_64-apple-darwin/release/egui-ui
+            target/${{ matrix.target.rustTarget }}/release/egui-ui
+            target/${{ matrix.target.rustTarget }}/release/egui-ui.exe
           retention-days: 1
