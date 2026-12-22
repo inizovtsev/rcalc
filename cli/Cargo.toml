@@ -1,0 +1,14 @@
+[package]
+name = "cli"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+calc-core = { path = "../calc-core" }
+log = "0.4.27"
+env_logger = "0.11.9"
+clap = { version = "4.5.60", features = ["string"] }
+
+[[bin]]
+name = "rcalc"
+path = "src/main.rs"

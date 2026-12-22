@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+
+members = ["calc-core", "cli", "egui-ui"]
+
+default-members = [
+    "cli",
+]
+
+# see https://stackoverflow.com/questions/29008127/why-are-rust-executables-so-huge
+[profile.release]
+opt-level = 'z'     # Optimize for size
+lto = true          # Enable link-time optimization
+codegen-units = 1   # Reduce number of codegen units to increase optimizations
+panic = 'abort'     # Abort on panic
+strip = true        # Strip symbols from binary*
+
+# Reducing size of target dir
+# see https://users.rust-lang.org/t/is-there-a-way-to-make-the-size-of-whole-project-files-smaller/100758/4
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = false
+
+# Separate profile for profiling.
+# Can be used with <https://github.com/mstange/samply>.
+# eg:
+# ```sh
+#    cargo b -p cli --profile dev-profiling
+#    samply record -r 100000 target/dev-profiling/rcalc -a 'dm*dm*dm'
+# ```
+[profile.dev-profiling]
+inherits = "dev"
+debug = true
+
+[profile.dev-profiling.package."*"]
+debug = true

@@ -1,0 +1,5 @@
+# Trunk config for egui.
+# More info at <https://github.com/emilk/eframe_template>.
+
+[build]
+filehash = false

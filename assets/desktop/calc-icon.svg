@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   version="1.1"
+   id="_x36_"
+   viewBox="0 0 512 512"
+   xml:space="preserve"
+   sodipodi:docname="calc-icon.svg"
+   inkscape:version="1.4.3 (0d15f750, 2025-12-25)"
+   inkscape:export-filename="128x128.png"
+   inkscape:export-xdpi="24"
+   inkscape:export-ydpi="24"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs9"><rect
+     x="142.2411"
+     y="71.853749"
+     width="231.69168"
+     height="73.320152"
+     id="rect10" /><rect
+     x="142.2411"
+     y="71.853752"
+     width="231.69168"
+     height="73.320152"
+     id="rect10-9" /><clipPath
+     clipPathUnits="userSpaceOnUse"
+     id="clipPath14"><rect
+       style="display:inline;fill:#445016;stroke:none;stroke-width:5.33866"
+       id="rect14"
+       width="415.04303"
+       height="99.610336"
+       x="-421.14548"
+       y="219.68022" /></clipPath></defs><sodipodi:namedview
+   id="namedview9"
+   pagecolor="#505050"
+   bordercolor="#ffffff"
+   borderopacity="1"
+   inkscape:showpageshadow="0"
+   inkscape:pageopacity="0"
+   inkscape:pagecheckerboard="1"
+   inkscape:deskcolor="#d1d1d1"
+   showgrid="true"
+   inkscape:zoom="1.1754108"
+   inkscape:cx="278.20061"
+   inkscape:cy="230.55769"
+   inkscape:window-width="1232"
+   inkscape:window-height="747"
+   inkscape:window-x="0"
+   inkscape:window-y="25"
+   inkscape:window-maximized="0"
+   inkscape:current-layer="g11"
+   inkscape:lockguides="false"><inkscape:grid
+     id="grid1"
+     units="px"
+     originx="0"
+     originy="0"
+     spacingx="1"
+     spacingy="1"
+     empcolor="#0099e5"
+     empopacity="0.30196078"
+     color="#0099e5"
+     opacity="0.14901961"
+     empspacing="5"
+     enabled="true"
+     visible="true"
+     dotted="false" /></sodipodi:namedview>
+<path
+   d="M 101.33523,24 A 77.332957,77.332957 0 0 0 24,101.33521 V 410.6648 A 77.332957,77.332957 0 0 0 101.33523,488 H 410.66479 A 77.332957,77.332957 0 0 0 488,410.6648 V 101.33521 A 77.332957,77.332957 0 0 0 410.66479,24 H 256.00171 Z"
+   fill="#ffffff"
+   id="path1"
+   style="display:inline;fill:#9955ff;stroke-width:0.565854"
+   inkscape:label="Background" /><g
+   id="g9"
+   transform="translate(-322.0734,-237.40462)"
+   style="display:inline"
+   inkscape:label="calc-icon">
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+<g
+   id="g11"
+   transform="matrix(0.80220605,0,0,0.80220605,374.30414,286.40462)"
+   style="display:inline"><rect
+     x="72.013"
+     style="fill:#ffffff"
+     width="367.952"
+     height="511.97299"
+     id="rect1"
+     y="0" /><polygon
+     style="fill:#e3e1e1"
+     points="439.987,260.009 439.987,512 179.994,512 127.995,459.995 159.998,348.004 127.995,316.001 239.987,204.003 271.99,236.006 383.988,204.003 "
+     id="polygon1" /><rect
+     x="128.024"
+     y="347.983"
+     style="fill:#ff00ff"
+     width="111.998"
+     height="112.005"
+     id="rect2" /><rect
+     x="128.024"
+     y="55.993999"
+     style="fill:#949b99"
+     width="255.998"
+     height="95.997002"
+     id="rect3" /><polygon
+     style="fill:#8b8b8b"
+     points="128.024,55.994 128.024,151.991 141.692,151.991 141.692,71.318 384.022,71.318 384.022,55.994 "
+     id="polygon3" /><rect
+     x="272.02499"
+     y="203.98801"
+     style="fill:#d4aa00"
+     width="111.997"
+     height="111.998"
+     id="rect4" /><rect
+     x="128.024"
+     y="203.98801"
+     style="fill:#ff2a2a"
+     width="111.998"
+     height="111.998"
+     id="rect5" /><rect
+     x="272.02499"
+     y="347.983"
+     style="fill:#10200e"
+     width="111.997"
+     height="112.005"
+     id="rect6" /><rect
+     x="296.01999"
+     y="251.98801"
+     style="fill:#ffffff"
+     width="63.993"
+     height="16.002001"
+     id="rect7" /><polygon
+     style="fill:#ffffff"
+     points="176.021,227.992 176.021,251.988 152.025,251.988 152.025,267.989 176.021,267.989 176.021,291.991 192.03,291.991 192.03,267.989 216.026,267.989 216.026,251.988 192.03,251.988 192.03,227.992 "
+     id="polygon7" /><polygon
+     style="fill:#ffffff"
+     points="204.661,373.038 184.03,393.663 163.391,373.038 153.086,383.349 173.717,403.982 153.086,424.6 163.391,434.933 184.03,414.294 204.661,434.933 214.974,424.6 194.342,403.982 214.974,383.349 "
+     id="polygon8" /><rect
+     x="296.01999"
+     y="375.98599"
+     style="fill:#d7d7d8"
+     width="63.993"
+     height="16.002001"
+     id="rect8" /><rect
+     x="296.01999"
+     y="415.983"
+     style="fill:#d7d7d8"
+     width="63.993"
+     height="16.000999"
+     id="rect9" /><g
+     id="g10"
+     transform="translate(-3.4941643,1.0036823)"><text
+       xml:space="preserve"
+       id="text9-3"
+       style="font-size:59.835px;line-height:1.25;font-family:'Apple Braille';-inkscape-font-specification:'Apple Braille';letter-spacing:1.44px;white-space:pre;shape-inside:url(#rect10-9);display:inline;fill:#000000"
+       transform="translate(13.631709,8.486717)"
+       inkscape:label="text-shadow"><tspan
+         x="142.24023"
+         y="125.56903"
+         id="tspan2"><tspan
+           style="font-weight:bold;font-stretch:semi-condensed;font-family:Input;-inkscape-font-specification:'Input Bold Semi-Condensed'"
+           id="tspan1">42</tspan></tspan></text><text
+       xml:space="preserve"
+       id="text9"
+       style="font-size:59.835px;line-height:1.25;font-family:'Apple Braille';-inkscape-font-specification:'Apple Braille';letter-spacing:1.44px;white-space:pre;shape-inside:url(#rect10);display:inline;fill:#ffffff"
+       transform="translate(11.138584,5.993592)"><tspan
+         x="142.24023"
+         y="125.56903"
+         id="tspan4"><tspan
+           style="font-weight:bold;font-stretch:semi-condensed;font-family:Input;-inkscape-font-specification:'Input Bold Semi-Condensed'"
+           id="tspan3">42</tspan></tspan></text></g></g></g>
+<g
+   id="g12"
+   transform="matrix(0.70326241,-0.59454491,0.59454491,0.70326241,103.21946,-210.45689)"
+   inkscape:label="beta-sign"><path
+     d="m -167.31994,191.93073 a 82.15728,82.15728 0 0 0 -115.78579,9.69938 L -495.27077,452.5913 a 82.15728,82.15728 0 0 0 9.69941,115.78577 l 250.96117,212.16503 a 82.15728,82.15728 0 0 0 115.78578,-9.69937 L 93.340629,519.88154 A 82.15728,82.15728 0 0 0 83.641235,404.09576 L -41.837975,298.01441 Z"
+     fill="#ffffff"
+     id="path1-8"
+     style="display:inline;fill:#554400;stroke-width:0.601154"
+     clip-path="url(#clipPath14)" /><text
+     xml:space="preserve"
+     style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:40px;line-height:1.25;font-family:'Apple Symbols';-inkscape-font-specification:'Apple Symbols';white-space:pre;inline-size:0;fill:#ffffff"
+     x="-310.45221"
+     y="308.79202"
+     id="text11"
+     transform="matrix(2.1465284,0,0,1.4695774,353.22526,-159.55039)"><tspan
+       id="tspan11"
+       x="-310.45221"
+       y="308.79202"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:semi-condensed;font-family:Input;-inkscape-font-specification:'Input Bold Semi-Condensed'">BETA</tspan></text></g></svg>

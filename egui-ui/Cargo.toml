@@ -1,0 +1,54 @@
+[package]
+name = "egui-ui"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+chrono = {version = "0.4.44", features=["alloc", "clock"], default-features=false}
+eframe = {version = "0.37.0", features = ["persistence"]}
+serde = { version = "1", features = ["derive"] }
+egui = "0.37.0"
+env_logger = "0.11.10"
+log = "0.4.29"
+calc-core = { path = "../calc-core" }
+
+# non-web
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+arboard = { version = "3.6.1", default-features = false }
+
+# web
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-time = "1.1"
+wasm-bindgen-futures = "0.4.50"
+web-sys = "0.3.70"              # to access the DOM (to hide the loading text)
+
+# see https://stackoverflow.com/questions/29008127/why-are-rust-executables-so-huge
+[profile.release]
+opt-level = 'z'     # Optimize for size
+lto = true          # Enable link-time optimization
+codegen-units = 1   # Reduce number of codegen units to increase optimizations
+panic = 'abort'     # Abort on panic
+strip = true        # Strip symbols from binary*f
+
+# Reducing size of target dir
+# see https://users.rust-lang.org/t/is-there-a-way-to-make-the-size-of-whole-project-files-smaller/100758/4
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = false
+
+# More setting options - https://crates.io/crates/cargo-bundle
+# Rin `cargo bundle --release` in order to build.
+[package.metadata.bundle]
+name = "RCalc-egui"
+identifier = "org.bitbucket.akgor.rcalc"
+icon = [
+    "common_assets/icons/16x16.png", "common_assets/icons/16x16@2x.png",
+    "common_assets/icons/32x32.png", "common_assets/icons/32x32@2x.png",
+    "common_assets/icons/128x128.png", "common_assets/icons/128x128@2x.png",
+    "common_assets/icons/256x256.png", "common_assets/icons/256x256@2x.png",
+]
+
+[build-dependencies]
+winres = "0.1"
