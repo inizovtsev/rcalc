@@ -118,7 +118,7 @@ pub struct CalcEditorState {
     pub results_calc_ts: Option<Instant>,
 
     // TODO: check if this is needed
-    editor_events: Vec<egui::Event>,
+    editor_events: Rc<RefCell<Vec<egui::Event>>>,
 
     clear_undoes: bool,
 }
@@ -307,12 +307,13 @@ impl<'s> CalcEditor<'s> {
         // Push required events
         //
 
-        if !self.state.editor_events.is_empty() {
+        if !self.state.editor_events.borrow().is_empty() {
             // Ensure text edit has focus (TextEdit ignores Event::Text / Event::Key without focus)
             ui.memory_mut(|mem| mem.request_focus(self.state.text_edit_id));
 
             ui.input_mut(|s| {
-                s.events.extend(self.state.editor_events.drain(..));
+                s.events
+                    .extend(self.state.editor_events.borrow_mut().drain(..));
             });
         }
 
@@ -479,12 +480,13 @@ impl<'s> CalcEditor<'s> {
             ui.close();
         }
         if ui.button("Paste").clicked() {
-            if let Some(text) = helpers::get_text_from_clipboard() {
-                self.state
-                    .editor_events
-                    .push(egui::Event::Paste(text.clone()));
-            }
-
+            let cb = Box::new({
+                let push_events = self.state.editor_events.clone();
+                move |text: String| {
+                    push_events.borrow_mut().push(egui::Event::Paste(text));
+                }
+            });
+            helpers::get_text_from_clipboard(cb);
             ui.close();
         }
     }

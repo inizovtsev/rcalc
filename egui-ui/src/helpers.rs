@@ -3,15 +3,34 @@ use std::fmt::Debug;
 use eframe::egui::{Rect, Vec2};
 
 #[cfg(not(target_arch = "wasm32"))]
-pub fn get_text_from_clipboard() -> Option<String> {
+pub fn get_text_from_clipboard(cb: impl FnOnce(String) + 'static) {
     use arboard::Clipboard;
 
-    Clipboard::new().and_then(|mut cl| cl.get_text()).ok()
+    _ = Clipboard::new().map(|mut clipboard| clipboard.get_text().map(|data| cb(data)));
 }
 
 #[cfg(target_arch = "wasm32")]
-pub fn get_text_from_clipboard() -> Option<String> {
-    return None;
+pub fn get_text_from_clipboard(cb: impl FnOnce(String) + 'static) {
+    let Some(clipboard) = web_sys::window().and_then(|w| Some(w.navigator().clipboard())) else {
+        return;
+    };
+
+    let promise = clipboard.read_text();
+    let future = async move {
+        let res = promise.await;
+
+        match res {
+            Ok(js) => {
+                if let Some(s) = js.as_string() {
+                    cb(s);
+                }
+            }
+            Err(js_err) => {
+                log::error!("Paste action failed: {:?}", js_err.as_string());
+            }
+        }
+    };
+    wasm_bindgen_futures::spawn_local(future);
 }
 
 #[allow(unused)]
