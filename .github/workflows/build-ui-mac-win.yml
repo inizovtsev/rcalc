@@ -16,14 +16,15 @@ jobs:
       matrix:
         target:
           # Windows
-          - { displayName: 64-bit Windows,
-              rustTarget: x86_64-pc-windows-gnu,
-              runner: 'ubuntu-latest' }
+          - displayName: 64-bit Windows
+            rustTarget: x86_64-pc-windows-gnu
+            runner: 'ubuntu-latest'
 
           # macOS
-          - { displayName: 64-bit macOS,
-              rustTarget: x86_64-apple-darwin,
-              runner: 'macos-latest' }
+          - displayName: 64-bit macOS
+            rustTarget: x86_64-apple-darwin
+            runner: 'macos-latest'
+
 
     runs-on: ${{ matrix.target.runner }}
     steps:

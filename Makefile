@@ -3,13 +3,13 @@ cli-build:
 	cd cli && cargo b
 
 .PHONY:
-ui-egui-build:
+ui-build:
 	cargo build -p egui-ui
 
 # Do it first:
 # 	cargo install cargo-bundle
 .PHONY:
-ui-egui-bundle:
+ui-bundle:
 	cd egui-ui && cargo bundle --release
 
 .PHONY:
@@ -22,5 +22,9 @@ assets/desktop/win/icon.ico: assets/desktop/icons/256x256@2x.png
 # Do it first:
 #   rustup target add x86_64-pc-windows-gnu
 .PHONY:
-ui-egui-windows-release: assets/desktop/win/icon.ico
+ui-windows-release: assets/desktop/win/icon.ico
 	cd egui-ui && cargo build --target x86_64-pc-windows-gnu --release
+
+.PHONY:
+wasm-ui-release:
+	cd egui-ui && trunk build --release --minify
