@@ -281,80 +281,84 @@ impl RCalcApp {
     }
 
     fn show_settings(&mut self, ui: &mut egui::Ui, theme: &highlighter::CodeTheme) {
-        ui.separator();
-
-        egui::Grid::new("settings_grid")
+        let mut grid = egui::Grid::new("settings_grid")
             .num_columns(2)
-            .spacing([40.0, 4.0])
-            .striped(true)
-            .show(ui, |ui| {
-                //
-                // App settings
-                //
+            .spacing([10.0, 4.0])
+            .striped(true);
 
-                ui.label(egui::RichText::new("App settings").underline());
-                ui.end_row();
+        if ui.available_width() > 300. {
+            grid = grid.min_col_width(200.).spacing([30.0, 4.0])
+        }
 
-                ui.label("Show FPS");
-                ui.checkbox(&mut self.settings.show_fps, "");
-                ui.end_row();
+        grid.show(ui, |ui| {
+            //
+            // App settings
+            //
 
-                ui.label("Show Blue Box");
-                ui.checkbox(&mut self.settings.show_rect, "");
-                ui.end_row();
+            ui.label(egui::RichText::new("App settings").underline());
+            ui.end_row();
 
-                let original_style = self.settings.style;
-                ui.label("UI Theme");
-                egui::ComboBox::new("app_style", "")
-                    .selected_text(format!("{:?}", self.settings.style))
-                    .show_ui(ui, |ui| {
-                        ui.selectable_value(&mut self.settings.style, StyleMode::Light, "Light");
-                        ui.selectable_value(&mut self.settings.style, StyleMode::Dark, "Dark");
-                        ui.selectable_value(&mut self.settings.style, StyleMode::Custom, "Custom");
-                    });
-                if original_style != self.settings.style {
-                    self.update_visuals_next_frame = true;
-                }
-                ui.end_row();
+            ui.label("Show FPS");
+            ui.checkbox(&mut self.settings.show_fps, "");
+            ui.end_row();
 
-                let mut font_size = self
-                    .settings
-                    .editor_font_size
-                    .or_else(|| theme.get_font_size())
-                    .unwrap_or(14.);
+            ui.label("Show Blue Box");
+            ui.checkbox(&mut self.settings.show_rect, "");
+            ui.end_row();
 
-                ui.label("Font Size");
-                ui.add(egui::DragValue::new(&mut font_size).range(5..=20));
+            let original_style = self.settings.style;
+            ui.label("UI Theme");
+            egui::ComboBox::new("app_style", "")
+                .selected_text(format!("{:?}", self.settings.style))
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(&mut self.settings.style, StyleMode::Light, "Light");
+                    ui.selectable_value(&mut self.settings.style, StyleMode::Dark, "Dark");
+                    ui.selectable_value(&mut self.settings.style, StyleMode::Custom, "Custom");
+                });
+            if original_style != self.settings.style {
+                self.update_visuals_next_frame = true;
+            }
+            ui.end_row();
 
-                self.settings.editor_font_size = Some(font_size);
-                ui.end_row();
+            let mut font_size = self
+                .settings
+                .editor_font_size
+                .or_else(|| theme.get_font_size())
+                .unwrap_or(14.) as i32;
 
-                ui.end_row();
-                //
-                // Calc settings
-                //
+            ui.label("Font Size");
+            if ui.add(egui::Slider::new(&mut font_size, 7..=24)).changed() {
+                self.settings.editor_font_size = Some(font_size as f32);
+            };
 
-                ui.label(egui::RichText::new("Calculator settings").underline());
-                ui.end_row();
+            ui.end_row();
+            ui.end_row();
 
-                ui.label("Perform auto conversations");
-                if ui
-                    .checkbox(&mut self.calc_settings.auto_conversation, "")
-                    .changed()
-                {
-                    self.recreate_calc_next_frame = true;
-                };
-                ui.end_row();
+            //
+            // Calc settings
+            //
 
-                ui.label("Decimal Places");
-                if ui
-                    .add(egui::Slider::new(&mut self.calc_settings.precision, 3..=18))
-                    .changed()
-                {
-                    self.recreate_calc_next_frame = true;
-                };
-                ui.end_row();
-            });
+            ui.label(egui::RichText::new("Calculator settings").underline());
+            ui.end_row();
+
+            ui.label("Perform auto conversations");
+            if ui
+                .checkbox(&mut self.calc_settings.auto_conversation, "")
+                .changed()
+            {
+                self.recreate_calc_next_frame = true;
+            };
+            ui.end_row();
+
+            ui.label("Decimal Places");
+            if ui
+                .add(egui::Slider::new(&mut self.calc_settings.precision, 3..=18))
+                .changed()
+            {
+                self.recreate_calc_next_frame = true;
+            };
+            ui.end_row();
+        });
 
         ui.separator();
         if ui.button("Close Settings").clicked() {
@@ -601,7 +605,11 @@ impl eframe::App for RCalcApp {
                 }
                 AppState::Settings => {
                     ui.vertical(|ui| {
-                        self.show_settings(ui, &theme);
+                        ui.separator();
+
+                        egui::ScrollArea::vertical().show(ui, |ui| {
+                            self.show_settings(ui, &theme);
+                        });
                     });
                 }
             }
