@@ -1,0 +1,55 @@
+name: Build WASM UI and deploy to pages
+
+# See:
+#   - https://dev.to/jajera/setting-up-github-pages-with-github-actions-2o72
+
+on:
+  push:
+    branches:
+      - gh-pages
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-upload:
+    name: Build WASM UI and deploy to pages
+    runs-on: 'ubuntu-latest'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Add Rust Target
+        run: rustup target add wasm32-unknown-unknown
+
+      - name: Add trunk
+        run: cargo install --locked trunk
+
+      # Build time
+      - name: Build
+        run: cd egui-ui && trunk build --release --minify --public-url='/rcalc'
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: egui-ui/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
