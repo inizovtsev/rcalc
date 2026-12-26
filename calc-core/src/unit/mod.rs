@@ -257,6 +257,9 @@ impl UnitsCollection {
                 ))
             })
             .filter_map(|(prefix, value)| {
+                if value.is_zero() {
+                    return None;
+                }
                 let weight = if value < Decimal::one() {
                     Decimal::one() / value.clone() * 10 // 10 - factor, so 60mA has more weight compare to  0.06A
                 } else {
